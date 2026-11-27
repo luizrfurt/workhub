@@ -167,7 +167,7 @@ function ProjectWorkspace({
   }, [projectId, currentTab, setActiveView, unreadCount])
 
   const tabTriggerClass =
-    'group rounded-full px-4 py-2 font-semibold text-muted-foreground data-active:border data-active:border-[rgba(110,168,255,0.28)] data-active:bg-[rgba(110,168,255,0.16)] data-active:text-foreground dark:data-active:bg-[rgba(110,168,255,0.16)]'
+    'group rounded-full px-4 py-2 font-semibold text-muted-foreground data-active:border data-active:border-[rgb(8_77_110/0.18)] data-active:bg-white data-active:text-foreground data-active:shadow-sm'
 
   return (
     <>
@@ -194,9 +194,9 @@ function ProjectWorkspace({
               >
                 <ArrowLeft />
               </Button>
-              <h1 className="min-w-0 text-[1.75rem] font-bold tracking-[-0.02em]">
+              <p className="min-w-0 text-[1.75rem] font-bold tracking-[-0.02em] text-foreground">
                 {project?.name ?? 'Carregando...'}
-              </h1>
+              </p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -224,7 +224,7 @@ function ProjectWorkspace({
                 </Button>
               </>
             )}
-            <TabsList className="h-auto w-fit max-w-full shrink-0 rounded-full border border-border bg-black/22 p-[0.3rem] max-[800px]:w-full max-[800px]:overflow-x-auto">
+            <TabsList className="h-auto w-fit max-w-full shrink-0 rounded-full border border-border bg-muted p-[0.3rem] max-[800px]:w-full max-[800px]:overflow-x-auto">
             <TabsTrigger value="chat" className={tabTriggerClass}>
               Conversa
               {unreadCount > 0 && (

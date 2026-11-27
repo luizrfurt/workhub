@@ -12,12 +12,12 @@ export function UserAvatar({
     <Avatar
       size={size}
       className={cn(
-        'border border-[rgba(110,168,255,0.28)] after:hidden',
+        'border border-primary/20 after:hidden',
         size === 'default' && 'size-9',
         size === 'sm' && 'size-7',
       )}
     >
-      <AvatarFallback className="bg-[rgba(110,168,255,0.22)] font-bold text-foreground group-data-[size=sm]/avatar:text-[0.7rem]">
+      <AvatarFallback className="bg-primary font-bold text-primary-foreground group-data-[size=sm]/avatar:text-[0.7rem]">
         {label}
       </AvatarFallback>
     </Avatar>

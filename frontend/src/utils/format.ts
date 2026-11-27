@@ -54,10 +54,10 @@ export function statusLabel(status: string): string {
 
 export function statusColumnClass(status: string): string {
   if (status === 'IN_PROGRESS') {
-    return 'shadow-[inset_0_0_0_1px_rgba(110,168,255,0.34)] bg-[rgba(110,168,255,0.07)]'
+    return 'shadow-[inset_0_0_0_1px_rgb(8_77_110/0.22)] bg-[rgb(8_77_110/0.05)]'
   }
   if (status === 'DONE') {
-    return 'shadow-[inset_0_0_0_1px_rgba(109,255,176,0.3)] bg-[rgba(109,255,176,0.06)]'
+    return 'shadow-[inset_0_0_0_1px_rgb(22_163_74/0.28)] bg-[#f0fdf4]'
   }
   return 'shadow-[inset_0_0_0_1px_rgba(148,163,184,0.32)] bg-[rgba(148,163,184,0.07)]'
 }
@@ -69,17 +69,17 @@ export function statusTitleClass(status: string): string {
   if (status === 'DONE') {
     return 'text-ok'
   }
-  return 'text-[rgb(176,188,204)]'
+  return 'text-muted-foreground'
 }
 
 export function statusBadgeClass(status: string): string {
   if (status === 'IN_PROGRESS') {
-    return 'border-[rgba(110,168,255,0.35)] bg-[rgba(110,168,255,0.14)] text-primary'
+    return 'border-[rgb(8_77_110/0.22)] bg-[rgb(8_77_110/0.08)] text-primary'
   }
   if (status === 'DONE') {
-    return 'border-[rgba(109,255,176,0.35)] bg-[rgba(109,255,176,0.12)] text-ok'
+    return 'border-[#86efac] bg-[#f0fdf4] text-ok'
   }
-  return 'border-[rgba(148,163,184,0.35)] bg-[rgba(148,163,184,0.12)] text-[rgb(176,188,204)]'
+  return 'border-border bg-muted text-muted-foreground'
 }
 
 export function initials(name: string): string {

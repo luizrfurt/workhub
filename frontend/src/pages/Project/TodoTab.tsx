@@ -301,7 +301,7 @@ export function TodoTab({ projectId, members }: TodoTabProps) {
                 'flex min-h-0 flex-col overflow-hidden rounded-xl border border-dashed border-transparent p-[0.85rem] transition-[border-color,background] duration-150 max-[800px]:min-h-[240px]',
                 statusColumnClass(status),
                 overStatus === status &&
-                  'border-[rgba(110,168,255,0.55)] bg-[rgba(110,168,255,0.08)]',
+                  'border-primary/45 bg-primary/5',
               )}
               onDragOver={(event) => {
                 if (isFileDrag(event)) {
@@ -813,12 +813,12 @@ function TaskCard({
   return (
     <article
       className={cn(
-        'mb-2 grid gap-1 rounded-[12px] border border-border bg-[linear-gradient(180deg,rgba(255,255,255,0.04),transparent_40%),var(--card)] px-3 py-2.5 hover:border-[rgba(110,168,255,0.28)]',
+        'mb-2 grid gap-1 rounded-[12px] border border-border bg-card px-3 py-2.5 hover:border-[rgb(8_77_110/0.28)]',
         canManage ? 'cursor-grab' : 'cursor-default',
         dragging && 'cursor-grabbing opacity-45',
         dropEdge === 'before' && 'shadow-[0_-3px_0_var(--primary)]',
         dropEdge === 'after' && 'shadow-[0_3px_0_var(--primary)]',
-        fileOver && 'border-[rgba(110,168,255,0.55)] bg-[rgba(110,168,255,0.08)]',
+        fileOver && 'border-primary/45 bg-primary/5',
       )}
       draggable={canManage}
       onDragOver={(event) => {

@@ -124,7 +124,6 @@ export function UsersPage() {
     <section>
       <div className="mb-[1.2rem] flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="mb-1 text-[1.75rem] font-bold tracking-[-0.02em]">Usuários</h1>
           <p className="text-muted-foreground">
             Cadastre pessoas da empresa e altere nome, usuário de login, senha, perfil e situação.
           </p>
@@ -261,8 +260,8 @@ export function UsersPage() {
                     <Badge
                       className={
                         item.is_active
-                          ? 'rounded-full border-[rgba(109,255,176,0.35)] bg-[rgba(109,255,176,0.12)] px-[0.62rem] py-[0.18rem] text-ok'
-                          : 'rounded-full border-border bg-white/4 px-[0.62rem] py-[0.18rem] text-muted-foreground'
+                          ? 'rounded-full border-[#86efac] bg-[#f0fdf4] px-[0.62rem] py-[0.18rem] text-ok'
+                          : 'rounded-full border-border bg-muted px-[0.62rem] py-[0.18rem] text-muted-foreground'
                       }
                     >
                       {item.is_active ? 'Ativo' : 'Inativo'}

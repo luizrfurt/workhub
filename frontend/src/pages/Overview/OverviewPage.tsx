@@ -56,7 +56,6 @@ export function OverviewPage() {
     <section>
       <div className="mb-[1.2rem] flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="mb-1 text-[1.75rem] font-bold tracking-[-0.02em]">Dashboard</h1>
           <p className="text-muted-foreground">
             Visão geral dos projetos: tarefas ativas, concluídas e o que cada pessoa fez.
           </p>
@@ -257,13 +256,13 @@ function StorageUsage({ overview }: { overview: Overview }) {
             {pctLabel} · {fileLabel}
           </span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-white/6" aria-hidden="true">
+        <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
           <div
             className={cn(
               'h-full rounded-full transition-all',
               level === 'critical' && 'bg-destructive',
               level === 'warning' && 'bg-[rgba(255,196,92,0.85)]',
-              level === 'ok' && 'bg-[rgba(110,168,255,0.65)]',
+              level === 'ok' && 'bg-primary',
             )}
             style={{ width: `${pct}%` }}
           />
@@ -275,7 +274,7 @@ function StorageUsage({ overview }: { overview: Overview }) {
         ) : (
           <p
             className={cn(
-              level === 'critical' ? 'text-destructive' : 'text-[rgb(232,176,70)]',
+              level === 'critical' ? 'text-destructive' : 'text-[#a16207]',
             )}
           >
             Você usou {pctLabel} de {quotaLabel} reservados.
