@@ -1,5 +1,6 @@
 import type { Message } from '../types'
-import { notificationSoundSrc } from './notificationSounds'
+import { getNotificationSound, notificationSoundSrc } from './notificationSounds'
+import { getStoredUserId, loadNotificationSoundId } from './storage'
 
 let audioContext: AudioContext | null = null
 let messageAudio: HTMLAudioElement | null = null
@@ -45,12 +46,15 @@ function playLegacyBeep(): void {
   oscillator.stop(context.currentTime + 0.22)
 }
 
-export function playNotificationSound(): void {
+export function playNotificationSound(soundId?: string): void {
+  const userId = getStoredUserId()
+  const selectedId = soundId ?? (userId != null ? loadNotificationSoundId(userId) : null)
+  const sound = getNotificationSound(selectedId)
   try {
     if (!messageAudio) {
       messageAudio = new Audio()
     }
-    messageAudio.src = notificationSoundSrc()
+    messageAudio.src = notificationSoundSrc(sound)
     messageAudio.volume = 1
     messageAudio.currentTime = 0
     const playing = messageAudio.play()

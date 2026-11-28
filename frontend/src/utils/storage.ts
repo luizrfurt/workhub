@@ -88,3 +88,65 @@ export function saveUnreadCounts(userId: number, values: Record<number, number>)
   localStorage.setItem(unreadKey(userId), JSON.stringify(values))
 }
 
+function notifySoundKey(userId: number): string {
+  return `work_hub_notify_sound_${userId}`
+}
+
+function notifySoundVersionKey(userId: number): string {
+  return `work_hub_notify_sound_version_${userId}`
+}
+
+const SOUND_PREF_VERSION = '2'
+
+/** Ids de antes da renumeração em que o antigo Som 12 virou Som 01. */
+const LEGACY_SOUND_IDS: Record<string, string> = {
+  'som-12': 'som-01',
+  'som-01': 'som-02',
+  'som-03': 'som-03',
+  'som-04': 'som-04',
+  'som-05': 'som-05',
+  'som-06': 'som-06',
+  'som-07': 'som-07',
+  'som-08': 'som-08',
+  'som-09': 'som-09',
+  'som-10': 'som-10',
+  'som-11': 'som-11',
+  'som-13': 'som-12',
+  'som-14': 'som-13',
+  'som-15': 'som-14',
+  'som-17': 'som-15',
+}
+
+export function getStoredUserId(): number | null {
+  const raw = getStoredUser()
+  if (!raw) {
+    return null
+  }
+  try {
+    const parsed = JSON.parse(raw) as { id?: unknown }
+    const id = Number(parsed.id)
+    return Number.isInteger(id) ? id : null
+  } catch {
+    return null
+  }
+}
+
+export function loadNotificationSoundId(userId: number): string | null {
+  const stored = localStorage.getItem(notifySoundKey(userId))
+  if (localStorage.getItem(notifySoundVersionKey(userId)) === SOUND_PREF_VERSION) {
+    return stored
+  }
+  const migrated = stored ? (LEGACY_SOUND_IDS[stored] ?? null) : null
+  if (migrated) {
+    localStorage.setItem(notifySoundKey(userId), migrated)
+  } else if (stored) {
+    localStorage.removeItem(notifySoundKey(userId))
+  }
+  localStorage.setItem(notifySoundVersionKey(userId), SOUND_PREF_VERSION)
+  return migrated
+}
+
+export function saveNotificationSoundId(userId: number, soundId: string): void {
+  localStorage.setItem(notifySoundKey(userId), soundId)
+}
+

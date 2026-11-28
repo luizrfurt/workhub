@@ -15,6 +15,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 
 import { ChangePasswordModal } from '../components/ChangePasswordModal'
+import { NotificationSoundPicker } from '../components/NotificationSoundPicker'
 import { useAuth } from '../contexts/AuthContext'
 import { useNotifications } from '../contexts/NotificationsContext'
 import { homePath, initials, roleLabel } from '../utils/format'
@@ -284,6 +285,10 @@ export function AppLayout() {
                       {user?.username} · {roleLabel(user?.role ?? '')}
                     </span>
                   </span>
+                </div>
+                <div className="mx-2 my-1 h-px bg-border" />
+                <div className="px-2.5 py-2">
+                  <NotificationSoundPicker />
                 </div>
                 <div className="mx-2 my-1 h-px bg-border" />
                 <button
