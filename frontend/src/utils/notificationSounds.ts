@@ -7,12 +7,25 @@ export type NotificationSound = {
 /**
  * Lista de toques. Para incluir outro: coloque o MP3 em
  * `frontend/public/sounds/` e acrescente uma entrada aqui.
- * MP3: Pixabay Content License, juniorsoundays.
  */
 export const NOTIFICATION_SOUNDS: NotificationSound[] = [
-  { id: 'ui-57', label: 'UI Sound 57', file: 'juniorsoundays-ui-sound-57-527851.mp3' },
-  { id: 'ui-86', label: 'UI Sound 86', file: 'juniorsoundays-ui-sound-86-527854.mp3' },
-  { id: 'ui-107', label: 'UI Sound 107', file: 'juniorsoundays-ui-sound-107-532190.mp3' },
+  { id: 'som-01', label: 'Som 01', file: 'som-01.mp3' },
+  { id: 'som-02', label: 'Som 02', file: 'som-02.mp3' },
+  { id: 'som-03', label: 'Som 03', file: 'som-03.mp3' },
+  { id: 'som-04', label: 'Som 04', file: 'som-04.mp3' },
+  { id: 'som-05', label: 'Som 05', file: 'som-05.mp3' },
+  { id: 'som-06', label: 'Som 06', file: 'som-06.mp3' },
+  { id: 'som-07', label: 'Som 07', file: 'som-07.mp3' },
+  { id: 'som-08', label: 'Som 08', file: 'som-08.mp3' },
+  { id: 'som-09', label: 'Som 09', file: 'som-09.mp3' },
+  { id: 'som-10', label: 'Som 10', file: 'som-10.mp3' },
+  { id: 'som-11', label: 'Som 11', file: 'som-11.mp3' },
+  { id: 'som-12', label: 'Som 12', file: 'som-12.mp3' },
+  { id: 'som-13', label: 'Som 13', file: 'som-13.mp3' },
+  { id: 'som-14', label: 'Som 14', file: 'som-14.mp3' },
+  { id: 'som-15', label: 'Som 15', file: 'som-15.mp3' },
+  { id: 'som-16', label: 'Som 16', file: 'som-16.mp3' },
+  { id: 'som-17', label: 'Som 17', file: 'som-17.mp3' },
 ]
 
 export const DEFAULT_NOTIFICATION_SOUND_ID = NOTIFICATION_SOUNDS[0].id

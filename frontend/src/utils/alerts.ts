@@ -59,7 +59,7 @@ export function playNotificationSound(soundId?: string): void {
       messageAudio = new Audio()
     }
     messageAudio.src = notificationSoundSrc(sound)
-    messageAudio.volume = 0.55
+    messageAudio.volume = 1
     messageAudio.currentTime = 0
     const playing = messageAudio.play()
     if (playing) {
